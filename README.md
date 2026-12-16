@@ -1,71 +1,64 @@
 # HR Attrition Analysis in SQL
 
-I finished a SQL course and wanted to test myself on something real, so I picked an HR dataset and tried to answer one question: **which employees are the most likely to leave a company?**
+> **Which employees are most likely to leave a company?**
+> Six business questions, answered with MySQL.
 
-I wrote every query myself in MySQL, got stuck a few times, fixed my mistakes, and kept going. This repo is the result.
+After finishing a SQL course, I wanted to test myself on something closer to real work than course exercises. I picked an HR dataset and set one goal: find out who leaves, and what they have in common. I wrote the queries myself, got stuck a few times, fixed my mistakes, and kept going. This repo is the result.
+
+## Tools
+
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)
+
+**SQL skills used:** `GROUP BY`, `ORDER BY`, `COUNT`, `SUM`, `AVG`, `ROUND`, `CASE WHEN` (to count leavers and to build my own age groups), and percentage calculations.
 
 ## The data
 
-I used the IBM HR Analytics Employee Attrition dataset from Kaggle: https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset
+[IBM HR Analytics Employee Attrition dataset](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset) from Kaggle.
 
 - 1,470 employees, 35 columns
-- Each row is one employee (age, department, job role, monthly income, overtime, job satisfaction, and whether they left)
-- It's a fictional dataset made by IBM data scientists, so no real people are in it
-- The file in this repo is called `data.csv`
+- One row per employee: age, department, job role, monthly income, overtime, job satisfaction, and whether they left
+- Fictional data created by IBM data scientists, so no real people are involved
+- Stored in this repo as `data/data.csv`
 
-## What I wanted to find out
+## Questions and findings
 
-1. What share of employees left overall?
-2. Which departments lose the most people?
-3. How much does each job role earn on average?
-4. Do people who work overtime leave more often?
-5. Which age groups leave the most?
-6. Is job satisfaction linked to leaving?
+| # | Question | Query | Finding |
+|---|----------|-------|---------|
+| 1 | What share of employees left overall? | [`01_overall_attrition_rate.sql`](queries/01_overall_attrition_rate.sql) | ___ of 1,470 employees left (___%) |
+| 2 | Which departments lose the most people? | [`02_attrition_by_department.sql`](queries/02_attrition_by_department.sql) | ___ has the highest rate (___%), ___ the lowest (___%) |
+| 3 | How much does each job role earn on average? | [`03_income_by_job_role.sql`](queries/03_income_by_job_role.sql) | ___ earns the most (___ per month), ___ the least (___) |
+| 4 | Do people who work overtime leave more often? | [`04_attrition_by_overtime.sql`](queries/04_attrition_by_overtime.sql) | With overtime: ___% left. Without: ___% left |
+| 5 | Which age groups leave the most? | [`05_attrition_by_age_group.sql`](queries/05_attrition_by_age_group.sql) | ___ has the highest rate (___%), ___ the lowest (___%) |
+| 6 | Is job satisfaction linked to leaving? | [`06_attrition_by_job_satisfaction.sql`](queries/06_attrition_by_job_satisfaction.sql) | Satisfaction 1: ___% left. Satisfaction 4: ___% left |
 
-## What I found
+### How to read these results
 
-| # | Question | Query file | Result |
-|---|----------|-----------|--------|
-| 1 | Overall attrition rate | `01_overall_attrition_rate.sql` | ___ of 1,470 employees left (___%) |
-| 2 | Attrition by department | `02_attrition_by_department.sql` | ___ has the highest rate (___%), ___ has the lowest (___%) |
-| 3 | Average income by job role | `03_income_by_job_role.sql` | ___ earns the most on average (___ per month), ___ earns the least (___) |
-| 4 | Attrition and overtime | `04_attrition_by_overtime.sql` | With overtime: ___% left. Without overtime: ___% left |
-| 5 | Attrition by age group | `05_attrition_by_age_group.sql` | ___ has the highest rate (___%), ___ has the lowest (___%) |
-| 6 | Attrition and job satisfaction | `06_attrition_by_job_satisfaction.sql` | Satisfaction level 1: ___% left. Level 4: ___% left |
+These numbers show **patterns, not causes**. If people who work overtime leave more often, that doesn't prove overtime is the reason. It's a good place to look next. The data is also fictional, so I wouldn't take the exact figures too seriously. What matters here is the method.
 
-## A small note about these results
+## A problem I ran into
 
-These numbers show patterns, not causes. For example, if overtime goes together with more people leaving, that doesn't prove overtime is the reason. It's just a good place to look next. The data is also made up, so I wouldn't take the exact numbers too seriously.
-
-## What I used
-
-- MySQL and MySQL Workbench
-- Git and GitHub
-
-SQL things I practiced here: `GROUP BY`, `ORDER BY`, `COUNT`, `SUM`, `AVG`, `ROUND`, `CASE WHEN` (to count people who left and to build my own age groups), and calculating percentages.
-
-## One problem I ran into
-
-When I imported the CSV, MySQL named the first column `ï»¿Age` instead of `Age`. The file has a hidden character at the start, and the import picked it up. I fixed it by renaming the column:
+When I imported the CSV, MySQL named the first column `ï»¿Age` instead of `Age`. The file starts with a hidden character (a byte order mark), and the import picked it up as part of the name. I fixed it by renaming the column:
 
 ```sql
 ALTER TABLE employee_attrition RENAME COLUMN `ï»¿Age` TO Age;
 ```
 
-If you import the same file and see the strange name, do the same.
+If you import the same file and see the strange name, run the same line.
 
-## How to run it yourself
+## Run it yourself
 
 1. Install MySQL and MySQL Workbench.
 2. Create the database:
    ```sql
    CREATE DATABASE hr_analysis;
    ```
-3. In Workbench, right-click **Tables** under `hr_analysis`, choose **Table Data Import Wizard**, and import `data/data.csv`. Name the new table `employee_attrition`.
+3. In Workbench, right-click **Tables** under `hr_analysis`, choose **Table Data Import Wizard**, and import `data/data.csv` into a new table called `employee_attrition`.
 4. Check the first column name and rename it to `Age` if needed (see above).
-5. Open any file from the `queries` folder and run it.
+5. Run `queries/00_data_check.sql` first, then the other files in order.
 
-## Folder structure
+## Project structure
 
 ```
 hr-attrition-sql-analysis/
@@ -84,11 +77,10 @@ hr-attrition-sql-analysis/
 
 ## What I learned
 
-The hardest part wasn't the syntax, it was thinking in groups. Once I understood that `GROUP BY` sorts rows into piles and that `SUM(CASE WHEN ...)` counts inside each pile, most of the questions followed the same pattern. I also learned to check my results, for example by making sure the group totals add up to 1,470. That's how I caught a few wrong queries that ran without any error.
+The hardest part wasn't the syntax, it was **thinking in groups**. Once I understood that `GROUP BY` sorts rows into piles and that `SUM(CASE WHEN ...)` counts inside each pile, most questions followed the same pattern.
+
+I also learned to **check my own results**. For example, the group totals must add up to 1,470. That habit caught several wrong queries that ran without any error.
 
 ## About me
 
-Salahddine Dkaki, studying Data and Discourse Studies at TU Darmstadt and looking for an internship in data analytics.
-
-- LinkedIn: https://www.linkedin.com/in/salahddinedkaki/
-- GitHub: https://github.com/SALAHDDINEDKAKI
+SALAHDDINE DKAKI - [LinkedIn](https://www.linkedin.com/in/salahddinedkaki/) · [GitHub](https://github.com/SALAHDDINEDKAKI)
