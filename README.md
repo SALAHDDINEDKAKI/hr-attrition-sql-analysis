@@ -26,12 +26,12 @@ After finishing a SQL course, I wanted to test myself on something closer to rea
 
 | # | Question | Query | Finding |
 |---|----------|-------|---------|
-| 1 | What share of employees left overall? | [`01_overall_attrition_rate.sql`](queries/01_overall_attrition_rate.sql) | ___ of 1,470 employees left (___%) |
-| 2 | Which departments lose the most people? | [`02_attrition_by_department.sql`](queries/02_attrition_by_department.sql) | ___ has the highest rate (___%), ___ the lowest (___%) |
-| 3 | How much does each job role earn on average? | [`03_income_by_job_role.sql`](queries/03_income_by_job_role.sql) | ___ earns the most (___ per month), ___ the least (___) |
-| 4 | Do people who work overtime leave more often? | [`04_attrition_by_overtime.sql`](queries/04_attrition_by_overtime.sql) | With overtime: ___% left. Without: ___% left |
-| 5 | Which age groups leave the most? | [`05_attrition_by_age_group.sql`](queries/05_attrition_by_age_group.sql) | ___ has the highest rate (___%), ___ the lowest (___%) |
-| 6 | Is job satisfaction linked to leaving? | [`06_attrition_by_job_satisfaction.sql`](queries/06_attrition_by_job_satisfaction.sql) | Satisfaction 1: ___% left. Satisfaction 4: ___% left |
+| 1 | What share of employees left overall? | [`01_overall_attrition_rate.sql`](queries/01_overall_attrition_rate.sql) | 446 of 1,470 employees left (30.34%%) |
+| 2 | Which departments lose the most people? | [`02_attrition_by_department.sql`](queries/02_attrition_by_department.sql) | Sales Department has the highest rate (20.63%), Research & Development Department the lowest (13.84%) |
+| 3 | How much does each job role earn on average? | [`03_income_by_job_role.sql`](queries/03_income_by_job_role.sql) | Manager job role earns the most (17181.68 on average) |
+| 4 | Do people who work overtime leave more often? | [`04_attrition_by_overtime.sql`](queries/04_attrition_by_overtime.sql) | With overtime: 30.53% left. Without: 10.44% left |
+| 5 | Which age groups leave the most? | [`05_attrition_by_age_group.sql`](queries/05_attrition_by_age_group.sql) | 18-29 age group has the highest rate (27.91%), 40-49 the lowest (9.74%) |
+| 6 | Is job satisfaction linked to leaving? | [`06_attrition_by_job_satisfaction.sql`](queries/06_attrition_by_job_satisfaction.sql) | Satisfaction 1: 22.84% left. Satisfaction 4: 11.33% left |
 
 ### How to read these results
 
@@ -81,6 +81,6 @@ The hardest part wasn't the syntax, it was **thinking in groups**. Once I unders
 
 I also learned to **check my own results**. For example, the group totals must add up to 1,470. That habit caught several wrong queries that ran without any error.
 
-## About me
+## Author
 
 SALAHDDINE DKAKI - [LinkedIn](https://www.linkedin.com/in/salahddinedkaki/) · [GitHub](https://github.com/SALAHDDINEDKAKI)
